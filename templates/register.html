@@ -1,0 +1,32 @@
+<!-- templates/register.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Регистрация</h2>
+
+    <form method="POST">
+
+        <input
+            name="username"
+            placeholder="Логин"
+        >
+
+        <input
+            name="password"
+            type="password"
+            placeholder="Пароль"
+        >
+
+        <button type="submit">
+            Создать аккаунт
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

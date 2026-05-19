@@ -1,0 +1,78 @@
+<!-- templates/base.html -->
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>БлаБла форум</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/" class="logo">
+        БлаБла форум
+    </a>
+
+    <a href="/forum">
+        Форум
+    </a>
+
+    <a href="/create">
+        Создать пост
+    </a>
+
+    {% if current_user.is_authenticated %}
+
+        <a href="/profile">
+            Профиль
+        </a>
+
+        <a href="/logout">
+            Выход
+        </a>
+
+    {% else %}
+
+        <a href="/auth">
+            Вход / Регистрация
+        </a>
+
+    {% endif %}
+
+</nav>
+
+{% with messages = get_flashed_messages() %}
+
+    {% if messages %}
+
+        <div class="container">
+
+            {% for message in messages %}
+
+                <div class="post">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+/* static/style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f4;
+    margin: 0;
+    padding: 0;
+    color: #1f1f1f;
+}
+
+/* NAVBAR */
+
+nav {
+    background: #1c1f1d;
+    padding: 15px 30px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
+nav a {
+    color: #e8efe8;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #689752;
+}
+
+/* LOGO */
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #689752 !important;
+}
+
+.logo:visited,
+.logo:hover,
+.logo:active {
+    color: #689752 !important;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 800px;
+    max-width: 95%;
+    margin: 30px auto;
+}
+
+/* POST CARD */
+
+.post-card {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e6e2;
+    transition: 0.15s;
+}
+
+.post-card:hover {
+    transform: translateY(-1px);
+    border-color: #cfd8cf;
+}
+
+/* AUTHOR */
+
+.author {
+    font-size: 14px;
+    font-weight: bold;
+    color: #6b6b6b;
+    margin-bottom: 8px;
+}
+
+/* ТЕКСТ ПОСТА */
+
+.post-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #1f1f1f;
+    text-decoration: none;
+    display: block;
+    margin-top: 5px;
+}
+
+.post-title:hover {
+    color: #4f6b45;
+}
+
+/* КНОПКА */
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #689752;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    color: #4f6b45;
+    text-decoration: underline;
+}
+
+/* COMMENTS */
+
+.post {
+    background: #ffffff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #689752;
+    border: 1px solid #e2e6e2;
+}
+
+/* FORM */
+
+form {
+    margin-top: 20px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #cfd6cf;
+    box-sizing: border-box;
+    background: #fafcfa;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    background: #689752;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin-top: 15px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #567d44;
+}
+
+/* HEADINGS */
+
+h1,
+h2,
+h3 {
+    color: #1c1f1d;
+}

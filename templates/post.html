@@ -1,0 +1,78 @@
+<!-- templates/post.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="post-card">
+
+        <div class="author">
+            {{ post.author.username }}
+        </div>
+
+        <h1>{{ post.title }}</h1>
+
+        <p>{{ post.content }}</p>
+
+    </div>
+
+    <h3>Комментарии</h3>
+
+    {% for c in post.comments %}
+
+        <div class="post">
+
+            <strong>
+
+                {% if c.author %}
+                    {{ c.author.username }}
+                {% else %}
+                    Аноним
+                {% endif %}
+
+            </strong>
+
+            <p>{{ c.text }}</p>
+
+        </div>
+
+    {% else %}
+
+        <p>Комментариев пока нет...</p>
+
+    {% endfor %}
+
+    {% if current_user.is_authenticated %}
+
+        <form method="POST">
+
+            <input
+                name="text"
+                placeholder="Написать комментарий"
+            >
+
+            <button type="submit">
+                Отправить
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p>
+
+            <a href="{{ url_for('auth') }}">
+                Войдите
+            </a>
+
+            , чтобы оставить комментарий.
+
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+<!-- templates/forum.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Лента форума</h1>
+
+    {% for post in posts %}
+
+        <div class="post-card">
+
+            <div class="author">
+                {{ post.author.username }}
+            </div>
+
+            <h2>{{ post.title }}</h2>
+
+            <a
+                class="post-title"
+                href="/post/{{ post.id }}"
+            >
+
+                {{ post.content[:120] }}
+
+                {% if post.content|length > 120 %}
+                    ...
+                {% endif %}
+
+            </a>
+
+            <br>
+
+            <a
+                class="read-more"
+                href="/post/{{ post.id }}"
+            >
+                открыть обсуждение →
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

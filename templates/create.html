@@ -1,0 +1,31 @@
+<!-- templates/create.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Создать пост</h2>
+
+    <form method="POST">
+
+        <input
+            name="title"
+            placeholder="Заголовок"
+        >
+
+        <textarea
+            name="content"
+            placeholder="Текст"
+        ></textarea>
+
+        <button type="submit">
+            Опубликовать
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
