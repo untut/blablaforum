@@ -1,4 +1,3 @@
-# app.py
 
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
@@ -19,7 +18,6 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 
 db = SQLAlchemy(app)
 
-# ---------------- LOGIN ----------------
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -28,8 +26,6 @@ login_manager.login_view = 'auth'
 login_manager.login_message = "Пожалуйста, войдите в аккаунт"
 login_manager.login_message_category = "warning"
 
-
-# ---------------- MODELS ----------------
 
 class User(UserMixin, db.Model):
 
@@ -113,8 +109,6 @@ def load_user(user_id):
     return db.session.get(User, int(user_id))
 
 
-# ---------------- ROUTES ----------------
-
 @app.route('/')
 def index():
     return redirect(url_for('forum'))
@@ -130,8 +124,6 @@ def forum():
         posts=posts
     )
 
-
-# ---------------- AUTH ----------------
 
 @app.route('/auth', methods=['GET', 'POST'])
 def auth():
@@ -189,8 +181,6 @@ def auth():
     return render_template('auth.html')
 
 
-# ---------------- LOGOUT ----------------
-
 @app.route('/logout')
 @login_required
 def logout():
@@ -201,8 +191,6 @@ def logout():
 
     return redirect(url_for('forum'))
 
-
-# ---------------- CREATE POST ----------------
 
 @app.route('/create', methods=['GET', 'POST'])
 @login_required
@@ -234,8 +222,6 @@ def create():
 
     return render_template('create.html')
 
-
-# ---------------- SINGLE POST ----------------
 
 @app.route('/post/<int:post_id>', methods=['GET', 'POST'])
 def post(post_id):
@@ -287,8 +273,6 @@ def post(post_id):
     )
 
 
-# ---------------- PROFILE ----------------
-
 @app.route('/profile')
 @login_required
 def profile():
@@ -302,9 +286,6 @@ def profile():
         username=current_user.username,
         posts=user_posts
     )
-
-
-# ---------------- INIT DB ----------------
 
 with app.app_context():
 
@@ -340,8 +321,6 @@ with app.app_context():
 
         db.session.commit()
 
-
-# ---------------- RUN ----------------
 
 if __name__ == '__main__':
     app.run(debug=True)
